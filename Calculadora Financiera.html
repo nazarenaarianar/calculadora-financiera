@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Financiera</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <div class="root" id="root">
+    <div class="topbar">
+      <div class="title-block">
+        <h1>Calculadora financiera</h1>
+        <p>Proyectá el crecimiento de tu capital</p>
+      </div>
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <svg class="toggle-icon" id="themeIcon" viewBox="0 0 18 18" fill="none">
+          <path d="M9 3V1M9 17v-2M3 9H1M17 9h-2M4.22 4.22L2.81 2.81M15.19 15.19l-1.41-1.41M4.22 13.78l-1.41 1.41M15.19 2.81l-1.41 1.41M12 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span id="themeLabel">Modo oscuro</span>
+      </div>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="setMode('simple', this)">Interés simple</button>
+      <button class="tab" onclick="setMode('compuesto', this)">Interés compuesto</button>
+      <button class="tab" onclick="setMode('comparar', this)">Comparar</button>
+    </div>
+
+    <div class="fields">
+      <div>
+        <div class="field-label">Capital inicial</div>
+        <div class="input-wrap">
+          <span class="pfx">$</span>
+          <input type="number" id="capital" class="styled-input" value="10000" min="0" oninput="recalc()">
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Tasa anual</div>
+        <div class="slider-row">
+          <input type="range" id="tasa" min="1" max="100" value="10" step="1" oninput="document.getElementById('tasaVal').textContent=this.value+'%'; recalc()">
+          <span class="slider-val" id="tasaVal">10%</span>
+        </div>
+      </div>
+      <div>
+        <div class="field-label">Período</div>
+        <div class="periodo-row">
+          <input type="number" id="tiempo" value="10" min="1" class="styled-input no-pfx" oninput="recalc()">
+          <div class="unidad-tabs">
+            <button class="unidad-btn" id="btn-dias" onclick="setUnidad('dias')">Días</button>
+            <button class="unidad-btn" id="btn-meses" onclick="setUnidad('meses')">Meses</button>
+            <button class="unidad-btn active" id="btn-anios" onclick="setUnidad('anios')">Años</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Capital inicial</div>
+        <div class="metric-val" id="mCapital">$10.000</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="mLabel1">Monto final</div>
+        <div class="metric-val gain" id="mFinal">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" id="mLabel2">Ganancia total</div>
+        <div class="metric-val" id="mGanancia">—</div>
+        <div class="gain-badge" id="mPct"></div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="recalc()">Recalcular</button>
+    <div id="infoPill" class="info-pill"></div>
+
+    <div class="chart-card">
+      <div class="chart-wrap"><canvas id="grafico"></canvas></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
